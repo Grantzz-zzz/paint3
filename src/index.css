@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: Manrope, sans-serif; color: #241C18; background: #FBF8F3; font-synthesis: none; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
+* { box-sizing: border-box; }
+::selection { background: #D6A21E; color: #241C18; }
+.display { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .015em; text-transform: uppercase; }
+.paint-maroon { background: linear-gradient(155deg, #8b2828 0%, #7A2020 50%, #5E1818 100%); }
+.paint-green { background: linear-gradient(155deg, #285b40 0%, #1F4A33 58%, #173827 100%); }
+.paint-terra { background: linear-gradient(155deg, #d46d39 0%, #C6612F 60%, #a84b25 100%); }
+.paint-gold { background: linear-gradient(155deg, #e3b434 0%, #D6A21E 65%, #b88811 100%); }
+.noise { position: relative; }
+.noise::after { content: ''; pointer-events: none; position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+.brush-line { background-image: repeating-linear-gradient(90deg, transparent 0 5px, rgba(122,32,32,.22) 5px 16px); }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { scrollbar-width: none; }
+.field { @apply w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 text-primer outline-none transition placeholder:text-white/45 focus:border-gold focus:bg-white/15 focus:ring-2 focus:ring-gold/20; }
+.field option { color: #241C18; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
